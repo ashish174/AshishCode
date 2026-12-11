@@ -51,8 +51,8 @@ public class MinWindowSubstringWithAllCharacters {
         }
 
         // Number of unique characters in t to be matched in window
-        int required = tFreq.size();
-        int formed = 0; // Characters meeting required freq in current window
+        int requiredMatch = tFreq.size();
+        int match = 0; // Characters meeting requiredMatch freq in current window
 
         // Window pointers and result variables
         int l = 0, r = 0; // left and right pointers
@@ -67,15 +67,16 @@ public class MinWindowSubstringWithAllCharacters {
             char c = s.charAt(r);
             windowFreq.put(c, windowFreq.getOrDefault(c, 0) + 1);
 
-            // If current char is in t and window has enough of it, increase 'formed'
-            // you should only increment formed when you have exactly matched the count for that character, and also not when it is exceeded.
+            // If current char is in t and window has enough of it, increase 'match'
+            // you should only increment match when you have exactly matched the count for that character,
+            // and also not when it is exceeded.
             if (tFreq.containsKey(c)
                     && windowFreq.get(c).intValue() == tFreq.get(c).intValue()) {
-                formed++;
+                match++;
             }
 
             // Try to shrink from the left as much as possible while window is valid
-            while (l <= r && formed == required) {
+            while (l <= r && match == requiredMatch) {
                 // Update minimum window if this window is smaller
                 int currLen = r - l + 1;
                 if (currLen < minLen) {
@@ -88,9 +89,9 @@ public class MinWindowSubstringWithAllCharacters {
                 char leftChar = s.charAt(l);
                 windowFreq.put(leftChar, windowFreq.get(leftChar) - 1);
 
-                // If a required char falls below required count, window is not valid
+                // If a requiredMatch char falls below requiredMatch count, window is not valid
                 if (tFreq.containsKey(leftChar) && windowFreq.get(leftChar) < tFreq.get(leftChar)) {
-                    formed--;
+                    match--;
                 }
 
                 l++; // shrink window from the left

@@ -40,6 +40,14 @@ public class Sentence {
         stringBuilder2.deleteCharAt(stringBuilder2.length()-1);
         String finalReversedString2 = stringBuilder2.toString();
         log.info("Word by Word reversal : {}", finalReversedString2);
+
+
+        //find substring from index x and t length
+        String str = "Hello, World!";
+        int start = 7;
+        int length = 5;
+
+        String result = str.substring(start, start + length); // "World"
     }
 
     public static void main(String[] args){

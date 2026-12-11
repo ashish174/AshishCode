@@ -31,6 +31,29 @@ public class ArraysSample {
         //Arrays.sort(T[] a, Comparator<? super T> c) sorts an array of T
         int[][] arr = new int[10][2];
         Arrays.sort(arr, Comparator.comparing(arrElem -> arrElem[1]));
+
+
+    }
+
+    void checkAnagram(){
+        //Check Array equality
+        //Anagram check: count will store char counts/frequency for 26 alphabets for 2 strings
+        int[] count1 = new int[26];
+        int[] count2 = new int[26];
+
+        String s1 = "listen";
+        String s2 = "silent";
+
+        for (char c : s1.toCharArray()) {
+            count1[c - 'a']++;
+        }
+        for (char c : s2.toCharArray()) {
+            count2[c - 'a']++;
+        }
+
+        // Compares all 26 frequency buckets directly
+        boolean isAnagram = Arrays.equals(count1, count2);
+        System.out.println(isAnagram); // true
     }
 
     public static void main(String[] args){

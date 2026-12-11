@@ -37,6 +37,14 @@ public class SetSample {
         //Check if one set is a superset/subset of other
         boolean isSubset = integerSet1.containsAll(integerSet2);
         log.info("is integerSet2 a Subset of integerSet1: {}", isSubset);
+
+        //Set Match
+        Set<Character> set1 = Set.of('a', 'b', 'c');
+        Set<Character> set2 = Set.of('c', 'a', 'b');
+
+        // Returns true (order doesn't matter in a Set)
+        boolean isMatch = set1.equals(set2);
+        System.out.println(isMatch);
     }
 
     void treeSetSample(){
