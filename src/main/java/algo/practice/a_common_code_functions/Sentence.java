@@ -2,6 +2,11 @@ package algo.practice.a_common_code_functions;
 
 import lombok.extern.slf4j.Slf4j;
 
+/**
+ * Substring vs Subsequence: Substring is continuous, subsequence may not be continuous
+ *
+ *
+ */
 @Slf4j
 public class Sentence {
 

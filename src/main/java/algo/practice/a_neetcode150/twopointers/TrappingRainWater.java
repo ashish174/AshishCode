@@ -1,6 +1,7 @@
 package algo.practice.a_neetcode150.twopointers;
 
 /**
+ * Brute force: Water at i = Min_height(left, right) - height(i)
  *
  * You are given an array of non-negative integers height which represent an elevation map. Each value height[i] represents the height of a bar, which has a width of 1.
  *
