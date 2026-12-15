@@ -29,7 +29,7 @@ import java.util.LinkedList;
  *
  * Approach:
  * Use a deque to keep indexes of useful elements for each window.
- * - The deque stores indexes in decreasing order of their values (front has largest).
+ * - The deque stores indexes in decreasing order(<----) of their values (front has largest).
  * - Remove indexes from front if they are out of the window's left boundary.
  * - Remove indexes from back while the current element is larger, to always keep max at the front.
  * - For each window, the element at the front of the deque is the window maximum.

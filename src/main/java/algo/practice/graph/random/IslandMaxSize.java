@@ -41,7 +41,7 @@ public class IslandMaxSize {
     }
 
     private void dfs(int[][] grid, int i, int j, int[] islandSize) {
-        // Boundary checks and base case
+        // Boundary checks and base case(!=1 i.e. exclude zero)
         if (i < 0 || i >= grid.length || j < 0 || j >= grid[0].length || grid[i][j] != 1) {
             return;
         }

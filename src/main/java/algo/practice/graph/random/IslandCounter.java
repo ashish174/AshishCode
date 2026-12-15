@@ -1,5 +1,8 @@
 package algo.practice.graph.random;
 
+import java.util.Queue;
+import java.util.ArrayDeque;
+
 /**
  *
  * Given a 2D grid where '1' represents land and '0' represents water, count and return the number of islands.
@@ -46,7 +49,62 @@ package algo.practice.graph.random;
  */
 public class IslandCounter {
 
-    public int numIslands(char[][] grid) {
+    // Move up, down, left, or right. Diagonals do not connect islands.
+    private static final int[][] DIRECTIONS = {
+            {-1, 0}, {1, 0}, {0, -1}, {0, 1}
+    };
+
+    public int numIslandsUsingBFS(char[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+
+        int rows = grid.length;
+        int cols = grid[0].length;
+        int islands = 0;
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if (grid[row][col] == '1') {
+                    // BFS marks all land in this island so the scan counts it only once.
+                    islands++;
+                    bfs(grid, row, col, rows, cols);
+                }
+            }
+        }
+
+        return islands;
+    }
+
+    private void bfs(char[][] grid, int startRow, int startCol, int rows, int cols) {
+        Queue<int[]> queue = new ArrayDeque<>();
+
+        // Modify the input grid to track visited cells as they enter the queue.
+        // In case you dont want to modify current grid, then you have to keep separate visited[][]
+        grid[startRow][startCol] = '0';
+        queue.add(new int[]{startRow, startCol});
+
+        while (!queue.isEmpty()) {
+            int[] cell = queue.remove();
+            //cover all 4 direction: E, W, N, S
+            for (int[] direction : DIRECTIONS) {
+                int nextRow = cell[0] + direction[0];
+                int nextCol = cell[1] + direction[1];
+
+                // Check bounds before reading the neighboring cell.
+                if (nextRow >= 0 && nextRow < rows
+                        && nextCol >= 0 && nextCol < cols
+                        && grid[nextRow][nextCol] == '1') {
+                    // Mark on enqueue so another neighbor cannot queue this cell again.
+                    grid[nextRow][nextCol] = '0';
+                    queue.add(new int[]{nextRow, nextCol});
+                }
+            }
+        }
+    }
+
+
+    public int numIslandsUsingDFS(char[][] grid) {
         if (grid == null || grid.length == 0) {
             return 0;
         }
@@ -66,7 +124,7 @@ public class IslandCounter {
     }
 
     private void dfs(char[][] grid, int i, int j) {
-        // Boundary checks and base case
+        // Boundary checks and base case(!=1 i.e. exclude zero)
         if (i < 0 || i >= grid.length || j < 0 || j >= grid[0].length || grid[i][j] != '1') {
             return;
         }

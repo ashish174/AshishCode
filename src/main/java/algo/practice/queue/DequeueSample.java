@@ -18,6 +18,10 @@ import java.util.LinkedList;
  * - ArrayDeque (Backed by a resizable circular array with head & tail. When the array fills up, Java allocates a larger array and copies elements over.)
  * - LinkedList (Backed by a doubly linked list with head and tail)
  *
+ * ArrayDeque is backed by a resizable circular array,
+ * while LinkedList is backed by a doubly-linked list,
+ * making ArrayDeque significantly faster and more memory-efficient for almost every use case.
+ *
  * Deque is very useful in DSA problems like:
  * - sliding window maximum
  * - monotonic queue
