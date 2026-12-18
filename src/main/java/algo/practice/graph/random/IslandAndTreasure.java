@@ -4,6 +4,8 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 /**
+ * This is also called Wall And Gate Problem (finding nearest gate distance from empty room)
+ *
  * You are given a
  * m×n 2D grid initialized with these three possible values:
  *
@@ -68,6 +70,7 @@ public class IslandAndTreasure {
                 }
             }
         }
+        //redundant code
         if(queue.isEmpty()){
             return;
         }
