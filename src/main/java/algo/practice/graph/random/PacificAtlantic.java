@@ -33,9 +33,12 @@ import java.util.List;
  * - Time Complexity: O(m*n), with m rows and n columns.
  */
 public class PacificAtlantic {
+
+    // Directions: left, right, up, down
+    private static final int[][] DIRECTIONS = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
     public List<List<Integer>> pacificAtlantic(int[][] heights) {
-        if(heights==null || heights.length==0){
-            return null;
+        if (heights == null || heights.length == 0 || heights[0].length == 0) {
+            return new ArrayList<>();
         }
         int ROWS = heights.length;
         int COLUMNS = heights[0].length;
@@ -79,10 +82,13 @@ public class PacificAtlantic {
      * @param heights  The height matrix
      */
     private void dfs(int r, int c, boolean[][] ocean, int[][] heights){
-        // Directions: left, right, up, down
-        int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+        //Already visited & reachable, So skip
+        if (ocean[r][c]) {
+            return;
+        }
+        //Mark visited
         ocean[r][c] = true;
-        for(int[] dir : directions){
+        for(int[] dir : DIRECTIONS){
             int nextRow = r + dir[0];
             int nextColumn = c + dir[1];
             // Check basic boundary condition(must be inside the grid)
