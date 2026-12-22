@@ -26,6 +26,9 @@ import java.util.Stack;
  * - Time Complexity: O(N + E), where N is the number of courses and E is the number of prerequisite pairs.
  */
 public class CourseScheduleOrder {
+    private static final int UNVISITED = 0;
+    private static final int VISITING = 1;
+    private static final int PROCESSED = 2;
     public int[] findOrder(int numCourses, int[][] prerequisites) {
         //adjacency list
         Map<Integer, List<Integer>> coursePreReqMap = new HashMap<>();

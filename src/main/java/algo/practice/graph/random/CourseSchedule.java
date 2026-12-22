@@ -2,10 +2,12 @@ package algo.practice.graph.random;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Queue;
 
 /**
  * Courses dependency can form a directed graph.
@@ -35,7 +37,17 @@ import java.util.HashMap;
  */
 @Slf4j
 public class CourseSchedule {
-    public boolean canFinish(int numCourses, int[][] prerequisites) {
+    private static final int UNVISITED = 0;
+    private static final int VISITING = 1;
+    private static final int PROCESSED = 2;
+
+  /**
+   *
+   * @param numCourses
+   * @param prerequisites
+   * @return
+   */
+  public boolean canFinish(int numCourses, int[][] prerequisites) {
         // check if graph has cycle (deadlock)
         // use DFS, if visited node come again in stack path, then there is a cycle
 
@@ -113,6 +125,52 @@ public class CourseSchedule {
         visited[crs] = 2;
         log.info("Course {} finished", crs);
         return true;
+    }
+
+
+    public boolean canFinishV2(int numCourses, int[][] prerequisites) {
+        List<List<Integer>> dependents = new ArrayList<>(numCourses);
+        //count prerequisites per course
+        int[] remainingPrerequisites = new int[numCourses];
+
+        // init adj list as empty array for each course
+        for (int course = 0; course < numCourses; course++) {
+            dependents.add(new ArrayList<>());
+        }
+
+        // [a, b] means finishing b unlocks one prerequisite for a.
+        for (int[] pair : prerequisites) {
+            int course = pair[0];
+            int prerequisite = pair[1];
+
+            dependents.get(prerequisite).add(course);
+            remainingPrerequisites[course]++;
+        }
+
+        Queue<Integer> ready = new ArrayDeque<>();
+        for (int course = 0; course < numCourses; course++) {
+            if (remainingPrerequisites[course] == 0) {
+                ready.add(course);
+            }
+        }
+
+        int completed = 0;
+        while (!ready.isEmpty()) {
+            int course = ready.remove();
+            completed++;
+
+            for (int dependent : dependents.get(course)) {
+                remainingPrerequisites[dependent]--;
+
+                // This course becomes ready when its last prerequisite is met.
+                if (remainingPrerequisites[dependent] == 0) {
+                    ready.add(dependent);
+                }
+            }
+        }
+
+        // If a cycle exists, its courses keep waiting on one another.
+        return completed == numCourses;
     }
 
 }
