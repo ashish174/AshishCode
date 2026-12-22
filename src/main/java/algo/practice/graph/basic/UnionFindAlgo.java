@@ -29,6 +29,9 @@ package algo.practice.graph.basic;
 public class UnionFindAlgo {
 
     int countConnectedComponent(int n, int[][] edges) {
+        if (n == 0 || edges == null || edges.length == 0) {
+            return n;
+        }
         //To hold n sets
         int[] parent = new int[n];
         //Init parent
@@ -100,4 +103,62 @@ public class UnionFindAlgo {
         }
         return x;
     }*/
+
+    public int countConnectedComponentV2(int n, int[][] edges) {
+        if (n == 0 || edges == null || edges.length == 0) {
+            return n;
+        }
+
+        int[] parent = new int[n];
+        //size of connected component originating from a particular vertex
+        // size[u] is the number of nodes in that u's component.
+        int[] size = new int[n];
+
+        // Each node starts in its own component.
+        for (int node = 0; node < n; node++) {
+            parent[node] = node;
+            size[node] = 1;
+        }
+
+        int components = n;
+        for (int[] edge : edges) {
+            if (unionV2(edge[0], edge[1], parent, size)) {
+                components--;
+            }
+        }
+
+        return components;
+    }
+
+    private boolean unionV2(int u, int v, int[] parent, int[] size) {
+        int rootU = findV2(u, parent);
+        int rootV = findV2(v, parent);
+
+        if (rootU == rootV) {
+            return false; // Both nodes already belong to the same component.
+        }
+
+        // Attach the smaller tree to the larger tree and update the surviving root's size.
+        // Attach the smaller tree's root to the larger tree's root to keep paths short.
+        // Add the smaller component's size to the surviving root's size.
+        if (size[rootU] < size[rootV]) {
+            parent[rootU] = rootV;
+            size[rootV] += size[rootU];
+        } else {
+            parent[rootV] = rootU;
+            size[rootU] += size[rootV];
+        }
+
+        return true;
+    }
+
+    private int findV2(int node, int[] parent) {
+        while (node != parent[node]) {
+            // Point to the grandparent to shorten the path to the root.
+            parent[node] = parent[parent[node]];
+            node = parent[node];
+        }
+
+        return node;
+    }
 }
