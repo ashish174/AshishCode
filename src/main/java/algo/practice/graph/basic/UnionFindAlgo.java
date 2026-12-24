@@ -28,6 +28,12 @@ package algo.practice.graph.basic;
  */
 public class UnionFindAlgo {
 
+    /**
+     * union by path compression
+     * @param n
+     * @param edges
+     * @return
+     */
     int countConnectedComponent(int n, int[][] edges) {
         if (n == 0 || edges == null || edges.length == 0) {
             return n;
@@ -56,8 +62,8 @@ public class UnionFindAlgo {
     // Returns true if a merge happened
     // Returns false if both nodes are already in the same component
     boolean union(int u, int v, int[] parent){
-        int rootU = find(u, parent);
-        int rootV = find(v, parent);
+        int rootU = findRoot(u, parent);
+        int rootV = findRoot(v, parent);
         // Both belong to same cpnnected component
         //We can also find whether cycle exist if income edge [u, v] connects the already connected component
         if(rootU==rootV){
@@ -81,14 +87,15 @@ public class UnionFindAlgo {
    *          1 → 0
 
    */
-  int find(int x, int[] parent) {
-        //You climb up the tree until you reach the root.
-        //check if parent is not self
-        if(parent[x] != x){
-            // path compression: This flatten the tree, avoiding recalculation
-            parent[x] = find(parent[x], parent);
+    private int findRoot(int u, int[] parent){
+        //base case: if parent is self, means you reach the root
+        if (parent[u] == u) {
+            return u;
         }
-        return parent[x];
+        // Find the root, then point this node directly to it.
+        // path compression: This flatten the tree, avoiding recalculation
+        parent[u] = findRoot(parent[u], parent);
+        return parent[u];
     }
 
     /**
@@ -102,8 +109,28 @@ public class UnionFindAlgo {
             x = parent[x];
         }
         return x;
-    }*/
+    }
 
+
+      int find(int x, int[] parent) {
+        if(parent[x])
+        //You climb up the tree until you reach the root.
+        //check if parent is not self
+        if(parent[x] != x){
+            // path compression: This flatten the tree, avoiding recalculation
+            parent[x] = find(parent[x], parent);
+        }
+        return parent[x];
+  }
+
+    */
+
+    /**
+     * union by rank/size
+     * @param n
+     * @param edges
+     * @return
+     */
     public int countConnectedComponentV2(int n, int[][] edges) {
         if (n == 0 || edges == null || edges.length == 0) {
             return n;
