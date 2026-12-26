@@ -3,12 +3,20 @@ package algo.practice.dp.neetcode.singleDimension;
 import lombok.extern.slf4j.Slf4j;
 
 /**
+ *  Here dp[0] means 0 stairs. Hence first stair(0th index) would be at 1. Hence use n+1 size array.
+ *
  * There are n stairs to climb.
  * The person can climb either 1 stair or 2 stairs at a time.
  * How many ways to climb :-
  * climbStairs(n) = climbStairs(n-1) + climbStairs(n-2)
  *
  * This soln is similar to fibonacci series *
+ *
+ *  * Optimal Substructure:
+ *  * To reach at n, you need to come from n-1 or n-2
+ *  * dp[i] means “the number of ways to reach step i,” then for n ≥ 2:
+ *  * dp[n] = dp[n - 1] + dp[n - 2];
+ *  * Base cases: dp[0] = 1 (take no steps), dp[1] = 1.
  */
 @Slf4j
 public class ClimbingStairs {

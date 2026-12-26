@@ -3,6 +3,8 @@ package algo.practice.dp;
 import lombok.extern.slf4j.Slf4j;
 
 /**
+ * Here dp[0] means 0 stairs. Hence first stair(0th index) would be at 1. Hence use n+1 size array.
+ *
  * You are given an array of integers cost where cost[i] is the cost of taking a step from the ith floor of a staircase.
  * After paying the cost, you can step to either the (i + 1)th floor or the (i + 2)th floor.
  *

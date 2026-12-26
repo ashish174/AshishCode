@@ -21,10 +21,12 @@ package algo.practice.dp.neetcode.singleDimension;
  *
  * Output: 4
  *
- *
- *
- * dp[n] = Min(dp[n-1]+ cost[n-1], dp[n-2]+cost[n-2])
- *
+ * Optimal Substructure
+ * Definition: dp[i] is the minimum cost to reach floor i. You pay cost[i] when leaving floor i.
+ * Subproblems: To reach floor i, the last move comes from floor i - 1 or i - 2.
+ * Recurrence: dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]), for i >= 2.
+ * Base cases: dp[0] = dp[1] = 0 because you may start on either floor for free.
+ * Answer: dp[n], where n = cost.length. Floor n is the top, one past the last index.
  */
 public class ClimbingStairsMinCost {
     public int minCostClimbingStairs(int[] cost) {
@@ -34,14 +36,9 @@ public class ClimbingStairsMinCost {
     }
 
     private int findMinCostForClimbingStairs(int[] cost, int[] dp, int stairNum) {
-        if(stairNum==0){
+        // You can start on stair 0 or stair 1 for free.
+        if(stairNum==0 || stairNum==1){
             return 0;
-        }
-        if(stairNum==1){
-            return cost[0];
-        }
-        if(stairNum==2){
-            return Math.min(cost[0], cost[1]);
         }
         if(dp[stairNum] == 0){
             dp[stairNum] = Math.min(

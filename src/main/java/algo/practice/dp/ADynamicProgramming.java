@@ -1,6 +1,13 @@
 package algo.practice.dp;
 
 /**
+ * To use n space or n+1 space :- depends on whether O means 0th indexed element or 0 means no element(and 1 means 0th indexed elem)
+ *      Use dp[n + 1] size array when you need to store a state at index n (0 means no element, 1 means element at index 0)
+ *      Use dp[n] size array when O means 0th indexed element
+ * Rule of thumb: Write down what dp[0] means and where the final answer lives.
+ *      If your states run from dp[0] through dp[n], allocate n + 1.
+ *      If they run through dp[n - 1], allocate n
+ *
  * The Algo solves a given complex problem by breaking it into sub-problems
  * and stores the results of sub-problems to avoid computing the same results again.
  * Problem must have these 2 properties:-

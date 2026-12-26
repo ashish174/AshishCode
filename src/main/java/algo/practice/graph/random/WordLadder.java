@@ -37,7 +37,7 @@ import java.util.Set;
  * - For each word in BFS, try changing every character to 'a'-'z' and see if the new word is in the wordList and not visited yet.
  * - When the endWord is reached, return the level/steps of the BFS traversal.
  * - If endWord is not reached, return 0.
- * - Time Complexity: O(N * L^2), where N is wordList size and L is word length.
+ * - Time Complexity: O(26 × N × L²) ->~ O(N * L^2), where N is wordList size and L is word length.
  */
 public class WordLadder {
     public int ladderLength(String beginWord, String endWord, List<String> wordList) {
@@ -69,6 +69,7 @@ public class WordLadder {
                 }
                 // Generate all possible 1-letter transformations
                 for (int j = 0; j < word.length(); j++) {
+                    //Recreate wordchar for every iteration
                     char[] wordChars = word.toCharArray();
                     //generate all 26 permutation for each character
                     for (char c = 'a'; c <= 'z'; c++) {
