@@ -2,6 +2,8 @@ package algo.practice.dp.neetcode.singleDimension;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Arrays;
+
 /**
  *  Here dp[0] means 0 stairs. Hence first stair(0th index) would be at 1. Hence use n+1 size array.
  *
@@ -22,12 +24,13 @@ import lombok.extern.slf4j.Slf4j;
 public class ClimbingStairs {
     public int climbStairs(int numOfStairs) {
         int[] dp = new int[numOfStairs + 1];
+        Arrays.fill(dp, -1);
         return climb(numOfStairs, dp);
     }
 
     int climb(int stairNum, int[] dp) {
         //if dp[stairNum] is not initialized
-        if (dp[stairNum] == 0) {
+        if (dp[stairNum] == -1) {
             if (stairNum == 1) {
                 dp[stairNum] = 1;
             } else if (stairNum == 2) {

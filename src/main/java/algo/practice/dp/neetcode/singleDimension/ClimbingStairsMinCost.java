@@ -1,12 +1,14 @@
 package algo.practice.dp.neetcode.singleDimension;
 
+import java.util.Arrays;
+
 /**
  * You are given an array of integers cost where cost[i] is the cost of taking a step from the ith floor of a staircase.
  * After paying the cost, you can step to either the (i + 1)th floor or the (i + 2)th floor.
  *
  * You may choose to start at the index 0 or the index 1 floor.
  *
- * Return the minimum cost to reach the top of the staircase, i.e. just past the last index in cost.
+ * Return the minimum cost to reach the top of the staircase, i.e. just past the last index(n-1) in cost. you have to reach nth index
  *
  * Example 1:
  *
@@ -32,6 +34,7 @@ public class ClimbingStairsMinCost {
     public int minCostClimbingStairs(int[] cost) {
         int n = cost.length;
         int[] dp = new int[n+1];
+        Arrays.fill(dp, -1);
         return findMinCostForClimbingStairs(cost, dp, n);
     }
 
@@ -40,7 +43,7 @@ public class ClimbingStairsMinCost {
         if(stairNum==0 || stairNum==1){
             return 0;
         }
-        if(dp[stairNum] == 0){
+        if(dp[stairNum] == -1){
             dp[stairNum] = Math.min(
                     cost[stairNum-1] + findMinCostForClimbingStairs(cost, dp, stairNum-1),
                     cost[stairNum-2] + findMinCostForClimbingStairs(cost, dp, stairNum-2)
