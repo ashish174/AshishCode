@@ -40,14 +40,19 @@ import java.util.Arrays;
  *              , nums[n-1] + dp[n-2] // rob nth house & skip n-1th house
 *              }
 *
- * Optimal Substructure
- * Definition: dp[i] is the maximum money you can rob from the first i houses.
- * Subproblems: The ith house is at index i - 1. You have two choices:
- *   - Skip it: keep dp[i - 1].
- *   - Rob it: skip its neighbor and add nums[i - 1] to dp[i - 2].
- * Recurrence: dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]), for i >= 2.
- * Base cases: dp[0] = 0 (no houses), dp[1] = nums[0] (one house).
- * Answer: dp[n], where n = nums.length.
+ *
+ * House Robber
+ * i = number of houses under consideration. The ith house is at index i - 1.
+ * dp[i] = maximum loot from the first i houses (indices 0 through i - 1).
+ *
+ * For i >= 2:
+ * dp[i] = max {
+ *     dp[i - 1],               // Skip the ith house.
+ *     nums[i - 1] + dp[i - 2]  // Rob the ith house and skip the previous house.
+ * }
+ *
+ * Base cases: dp[0] = 0, dp[1] = nums[0].
+ * Answer: dp[nums.length].
  *
  */
 @Slf4j
