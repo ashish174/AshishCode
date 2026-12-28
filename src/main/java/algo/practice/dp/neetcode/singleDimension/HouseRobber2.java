@@ -1,6 +1,13 @@
 package algo.practice.dp.neetcode.singleDimension;
 
+import java.util.Arrays;
+
 /**
+ * Same as HouseRobber, except you can divide soln into 2 set,
+ * one excluding last elemnt, find dp1[n]
+ * other excluding first element, fins dp2[n]
+ * Now findMax(dp1[n], dp2[n])
+ *
  * You are given an integer array nums where nums[i] represents the amount of money the ith house has.
  * The houses are arranged in a circle, i.e. the first house and the last house are neighbors.
  *
@@ -51,11 +58,55 @@ package algo.practice.dp.neetcode.singleDimension;
  *     maxLootLinear(nums, 1, n-1)   // exclude first
  * }
  *
+ *
+ * Optimal Substructure
+ * Subproblems: The first and last houses are neighbors. Try both ranges:
+ *   - Skip the last house: rob houses 0 through n - 2.
+ *   - Skip the first house: rob houses 1 through n - 1.
+ * Definition: dp[i] is the maximum money you can rob from the first i houses in a range.
+ * Choices: Skip the current house, or rob it and skip its neighbor.
+ * Recurrence: dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[start + i - 1]), for i >= 2.
+ * Base cases: dp[0] = 0 and dp[1] = nums[start], where start is the range's first index.
+ * Answer: Return the larger of the two range results. For one house, return nums[0].
  */
 public class HouseRobber2 {
     /**
      * Returns the maximum amount of money you can rob from circular houses.
      */
+    public int robV2(int[] nums) {
+        int n = nums.length;
+        if (n == 0) return 0;
+        if (n == 1) return nums[0];
+
+        // Each range has n - 1 houses, so size runs from 0 through n - 1.
+        int[] dp = new int[n];
+        Arrays.fill(dp, -1);
+        int skipLast = findMaxLoot(0, n - 1, nums, dp);
+
+        // The same size now refers to a different range of houses.
+        Arrays.fill(dp, -1);
+        int skipFirst = findMaxLoot(1, n - 1, nums, dp);
+
+        return Math.max(skipLast, skipFirst);
+    }
+
+    private int findMaxLoot(int start, int size, int[] nums, int[] dp) {
+        if (size == 0) return 0;
+        if (size == 1) return nums[start];
+
+        int lastIndex = start + size - 1;
+
+        // For this start, dp[lastIndex] is the best loot from start through lastIndex.
+        if (dp[lastIndex] == -1) {
+            int skipLast = findMaxLoot(start, size - 1, nums, dp);
+            int robLast = nums[lastIndex] + findMaxLoot(start, size - 2, nums, dp);
+            dp[lastIndex] = Math.max(skipLast, robLast);
+        }
+
+        return dp[lastIndex];
+    }
+
+
     public int rob(int[] nums) {
         if (nums == null || nums.length == 0) {
             return 0;

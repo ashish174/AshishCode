@@ -36,7 +36,7 @@ import java.util.Arrays;
  *
  * dp[n] = max loot you can get from first n houses [0,1,..(n-1)]
  * dp[n] = Max{
- *              dp[n-1] // dont rob nth house
+ *              dp[n-1] // skip nth house
  *              , nums[n-1] + dp[n-2] // rob nth house & skip n-1th house
 *              }
 *
@@ -75,6 +75,41 @@ public class HouseRobber {
                     nums[n-1]+findMaxLoot(nums, dp, n-2));  // rob house n-1
         }
         return dp[n];
+    }
+
+    /*
+     * The two-variable optimization applies to bottom-up DP.
+     * Processing houses in order means each new result needs only the previous two results.
+     * Once we compute the current result, we can discard the older one.
+     *
+     * You cannot use two-variable optimization for top down approach
+     *
+     * Bottom-up DP with constant space.
+     * Each house has two choices: skip it (prevOne) or rob it (prevTwo + money).
+     * Only the previous two DP values are needed, so after each house we shift
+     * prevTwo = prevOne and prevOne = current.
+     *
+     * Time: O(n), the same as top-down memoization.
+     * Auxiliary space: O(1). The loop uses a fixed number of int variables
+     * regardless of how many houses there are. Top-down uses an O(n) memo array
+     * and up to O(n) recursive stack frames. This loop avoids both allocations
+     * and the risk of stack overflow on large inputs.
+     */
+    public int findMaxLootV2(int[] nums) {
+        int prevTwo = 0;
+        int prevOne = 0;
+
+        for (int money : nums) {
+            int skipCurrent = prevOne;
+            int robCurrent = prevTwo + money;
+            int current = Math.max(skipCurrent, robCurrent);
+
+            // Shift only after computing current using both previous values.
+            prevTwo = prevOne;
+            prevOne = current;
+        }
+
+        return prevOne;
     }
 
     public static void main(String[] args){
