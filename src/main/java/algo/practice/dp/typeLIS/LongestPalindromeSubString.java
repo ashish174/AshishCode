@@ -18,9 +18,10 @@ import org.springframework.util.StringUtils;
  * Output: "ee"
  *
  *
+
+ * dp[i][j] = true if the entire substring from i through j is a palindrome.
  * i = starting index of the substring, inclusive.
  * j = ending index of the substring, inclusive.
- * dp[i][j] = true if the entire substring from i through j is a palindrome.
  *
  * For length j - i + 1 >= 3:
  * dp[i][j] = (s.charAt(i) == s.charAt(j))  // Both ends match.

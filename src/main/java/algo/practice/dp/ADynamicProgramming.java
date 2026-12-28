@@ -49,5 +49,17 @@ package algo.practice.dp;
  *     doEditDistance(int m, int n, int[][] memoization){
  *
  *     }
+ *
+ *
+ * Optimal Substructure
+ * dp[i][j] = <what this state represents>.
+ *   i = <meaning of i>.
+ *   j = <meaning of j>.
+ *
+ * Recurrence (valid for <range>):
+ * dp[i][j] = <expression, with each choice or condition labeled>.
+ *
+ * Base cases: <initial states and their values>.
+ * Answer: <which state to return or how to derive the result>.
  */
 public class ADynamicProgramming {}
