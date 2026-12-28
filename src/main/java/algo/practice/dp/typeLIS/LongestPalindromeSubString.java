@@ -17,8 +17,15 @@ import org.springframework.util.StringUtils;
  * Input: Given string :"Geeks",
  * Output: "ee"
  *
+ * approach 1:
+ * Iterate over each character and consider it as centre of a possible palindrome.
+ * So Consider each such element as centre of palindrome and expand outward on both side
+ * 2 case: either it will have
+ * - odd length palindrome : 1 centre
+ * - even length palindrome : 2 centre
  *
-
+ *
+ * dp approach:
  * dp[i][j] = true if the entire substring from i through j is a palindrome.
  * i = starting index of the substring, inclusive.
  * j = ending index of the substring, inclusive.
