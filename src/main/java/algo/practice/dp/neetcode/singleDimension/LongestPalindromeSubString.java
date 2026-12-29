@@ -1,8 +1,6 @@
-package algo.practice.dp.typeLIS;
+package algo.practice.dp.neetcode.singleDimension;
 
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.util.StringUtils;
 
 /**
@@ -39,7 +37,7 @@ import org.springframework.util.StringUtils;
  * Answer: Choose the longest range [i, j] with dp[i][j] == true
  *         and return s.substring(i, j + 1).
  *
- *
+ * Time complexity : O(n2)
  */
 @Slf4j
 public class LongestPalindromeSubString {

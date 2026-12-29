@@ -1,4 +1,4 @@
-package algo.practice.dp.typeLIS;
+package algo.practice.dp.neetcode.singleDimension;
 
 /**
  * Given a string s, return the number of substrings within s that are palindromes.
@@ -26,6 +26,8 @@ package algo.practice.dp.typeLIS;
  *
  *
  * For solution approach, refer LongestPalindromeSubString V3
+ * Time complexity : O(n2)
+ *
  *
  */
 public class CountPalindromicSubstrings {
@@ -37,6 +39,8 @@ public class CountPalindromicSubstrings {
    * 2 case: either it will have
    * - odd length palindrome : 1 centre
    * - even length palindrome : 2 centre
+   *
+   *  Time complexity : O(n2)
    */
   public int countSubstrings(String s) {
         int palindromesCount = 0;
