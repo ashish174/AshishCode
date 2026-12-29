@@ -8,6 +8,15 @@ package algo.practice.dp;
  *      If your states run from dp[0] through dp[n], allocate n + 1.
  *      If they run through dp[n - 1], allocate n
  *
+ * // Top-down (dp[n]): -1 means "not computed". Use solve(x) in the recurrence instead of dp[]
+ * i.e. dp[n] = fib(n-1) + fib(n-2),
+ * instead of dp[n] = dp(n-1) + dp(n-2) as dp[n-1] & dp[n-2] is not computed and is -1.
+ * so each dependency is computed or retrieved from the memo before its value is used.
+ *
+ * //Bottom-up: Use tabulation[n] = tabulation[n - 1] + tabulation[n - 2] directly because both entries
+ * have already been filled. *
+ *
+ *
  * The Algo solves a given complex problem by breaking it into sub-problems
  * and stores the results of sub-problems to avoid computing the same results again.
  * Problem must have these 2 properties:-

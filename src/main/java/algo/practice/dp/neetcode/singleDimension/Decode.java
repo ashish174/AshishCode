@@ -141,27 +141,27 @@ public class Decode {
      */
     public int numDecodingsV1(String s) {
         int n = s.length();
-        int[] dp = new int[n + 1];
-        dp[0] = 1;
+        int[] tabulation = new int[n + 1];
+        tabulation[0] = 1;
 
         for (int i = 1; i <= n; i++) {
             char last = s.charAt(i - 1);
 
             // Use the last digit as one letter. A zero cannot stand alone.
             if (last != '0') {
-                dp[i] += dp[i - 1];
+                tabulation[i] += tabulation[i - 1];
             }
 
             // Use the last two digits as one letter: 10–19 or 20–26.
             if (i >= 2) {
                 char previous = s.charAt(i - 2);
                 if (previous == '1' || (previous == '2' && last <= '6')) {
-                    dp[i] += dp[i - 2];
+                    tabulation[i] += tabulation[i - 2];
                 }
             }
         }
 
-        return dp[n];
+        return tabulation[n];
     }
 
 }
